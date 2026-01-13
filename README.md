@@ -1,70 +1,76 @@
 # Inventory Management System API
 
-Sistema de gestión de inventario de productos desarrollado como API RESTful, implementando buenas prácticas de programación, patrones de diseño y principios SOLID.
+RESTful API for product inventory management system, implementing best programming practices, design patterns, and SOLID principles.
 
-## 📋 Tabla de Contenidos
+## Table of Contents
 
-- [Descripción](#descripción)
-- [Arquitectura y Tecnologías](#arquitectura-y-tecnologías)
-- [Estructura del Proyecto](#estructura-del-proyecto)
-- [Requisitos Previos](#requisitos-previos)
-- [Configuración](#configuración)
-- [Ejecución](#ejecución)
-- [Documentación de la API](#documentación-de-la-api)
+- [Description](#description)
+- [Architecture and Technologies](#architecture-and-technologies)
+- [Project Structure](#project-structure)
+- [Prerequisites](#prerequisites)
+- [Configuration](#configuration)
+- [Execution](#execution)
+- [API Documentation](#api-documentation)
 - [Endpoints](#endpoints)
-- [Autenticación](#autenticación)
-- [Pruebas Unitarias](#pruebas-unitarias)
+- [Authentication](#authentication)
+- [Unit Testing](#unit-testing)
 - [Docker](#docker)
+- [Database](#database)
+- [Debugging](#debugging)
+- [Important Notes](#important-notes)
+- [Troubleshooting](#troubleshooting)
+- [Support](#support)
+- [License](#license)
 
-## 📝 Descripción
+## Description
 
-API RESTful para la gestión de un sistema de inventario que permite:
+RESTful API for managing an inventory system that provides:
 
-- **Gestión de Categorías**: CRUD completo para categorías de productos
-- **Gestión de Productos**: CRUD completo para productos con SKU único
-- **Movimientos de Inventario**: Registro de entradas y salidas de productos con actualización automática de stock
-- **Autenticación**: Sistema de autenticación mediante JWT (oAuth2)
+- **Category Management**: Full CRUD operations for product categories
+- **Product Management**: Full CRUD operations for products with unique SKU
+- **Inventory Movements**: Registration of product entries and exits with automatic stock updates
+- **Authentication**: JWT-based authentication system (OAuth2)
 
-## 🏗️ Arquitectura y Tecnologías
+## Architecture and Technologies
 
-### Arquitectura
+### Architecture
 
-La solución implementa una **arquitectura en capas** con separación de responsabilidades:
+The solution implements a **layered architecture** with separation of concerns:
 
-- **Domain Layer**: Entidades de dominio puras, sin dependencias externas
-- **Application Layer**: Casos de uso, comandos y queries (CQRS)
-- **Infrastructure Layer**: Implementaciones de persistencia (EF Core + Dapper)
-- **WebAPI Layer**: Controladores, DTOs, validaciones y configuración
+- **Domain Layer**: Pure domain entities with no external dependencies
+- **Application Layer**: Use cases, commands and queries (CQRS)
+- **Infrastructure Layer**: Persistence implementations (EF Core + Dapper)
+- **WebAPI Layer**: Controllers, DTOs, validations and configuration
 
-### Patrones de Diseño
+### Design Patterns
 
-- **CQRS (Command Query Responsibility Segregation)**: Separación de operaciones de lectura y escritura
-- **Repository Pattern**: Abstracción de acceso a datos
-- **Dependency Injection**: Inversión de control para desacoplamiento
+- **CQRS (Command Query Responsibility Segregation)**: Separation of read and write operations
+- **Repository Pattern**: Data access abstraction
+- **Dependency Injection**: Inversion of control for decoupling
 
-### Stack Tecnológico
+### Technology Stack
 
-- **.NET 8.0**: Framework principal
-- **Entity Framework Core 8.0.22**: Para operaciones de **lectura** (ORM)
-- **Dapper 2.1.66**: Para operaciones de **escritura** (Micro-ORM)
-- **SQL Server 2022**: Base de datos relacional
-- **JWT Bearer**: Autenticación oAuth2
-- **FluentValidation**: Validación de requests
-- **Swagger/OpenAPI**: Documentación interactiva de la API
-- **xUnit + Moq**: Framework de pruebas unitarias
-- **Docker & Docker Compose**: Containerización
+- **.NET 8.0**: Main framework
+- **Entity Framework Core 8.0.22**: For **read** operations (ORM)
+- **Dapper 2.1.66**: For **write** operations (Micro-ORM)
+- **SQL Server 2022**: Relational database
+- **JWT Bearer**: OAuth2 authentication
+- **FluentValidation**: Request validation
+- **Swagger/OpenAPI**: Interactive API documentation
+- **xUnit + Moq**: Unit testing framework
+- **Docker & Docker Compose**: Containerization
 
-## 📁 Estructura del Proyecto
+## Project Structure
 
 ```
 Inventory/
-├── Inventory.Domain/              # Capa de dominio
+├── Inventory.Domain/              # Domain layer
 │   ├── Categories/
 │   ├── Products/
 │   ├── Inventory/
 │   └── Stocks/
 │
-├── Inventory.Application/         # Capa de aplicación (CQRS)
+├── Inventory.Application/         # Application layer (CQRS)
 │   ├── Categories/
 │   │   ├── Commands/              # Create, Update, Delete
 │   │   └── Queries/               # GetById, GetAll
@@ -75,237 +81,237 @@ Inventory/
 │   │   ├── Commands/
 │   │   └── Queries/
 │   └── Common/
-│       ├── Abstractions/          # Interfaces CQRS
+│       ├── Abstractions/          # CQRS interfaces
 │       └── Services/              # Executors, DateTimeProvider
 │
-├── Inventory.Infrastructure/      # Capa de infraestructura
+├── Inventory.Infrastructure/      # Infrastructure layer
 │   ├── Persistence/
 │   │   ├── InventoryDbContext.cs  # EF Core DbContext
 │   │   ├── Configurations/        # Fluent API configurations
-│   │   └── Migrations/            # EF Core migrations
+│   │   └── Migrations/           # EF Core migrations
 │   ├── Repositories/
-│   │   ├── Read/                  # Repositorios con EF Core
-│   │   └── Write/                 # Repositorios con Dapper
+│   │   ├── Read/                  # Repositories with EF Core
+│   │   └── Write/                 # Repositories with Dapper
 │   └── Services/
 │
-├── Inventory.WebAPI/              # Capa de presentación
+├── Inventory.WebAPI/              # Presentation layer
 │   ├── Controllers/               # API Controllers
 │   ├── Dtos/                      # Data Transfer Objects
 │   ├── Validators/                # FluentValidation validators
 │   └── Auth/                      # JWT Service
 │
-├── Inventory.UnitTesting/         # Pruebas unitarias
+├── Inventory.UnitTesting/          # Unit tests
 │   ├── Handlers/
 │   └── Repositories/
 │
-├── docker-compose.yml             # Orquestación de contenedores
-├── setup-database.ps1            # Script de configuración (PowerShell)
-└── README.md                      # Este archivo
+├── docker-compose.yml              # Container orchestration
+├── setup-database.ps1              # Setup script (PowerShell)
+└── README.md                       # This file
 ```
 
-## 🔧 Requisitos Previos
+## Prerequisites
 
-### Software Necesario
+### Required Software
 
-- **.NET 8.0 SDK** o superior
-- **Docker Desktop** (para ejecutar con contenedores)
-- **SQL Server** (opcional, si no se usa Docker)
-- **Git** (para clonar el repositorio)
-- **Visual Studio 2022** o **Visual Studio Code** (recomendado)
+- **.NET 8.0 SDK** or higher
+- **Docker Desktop** (to run with containers)
+- **SQL Server** (optional, if not using Docker)
+- **Git** (to clone the repository)
+- **Visual Studio 2022** or **Visual Studio Code** (recommended)
 
-### Herramientas Opcionales
+### Optional Tools
 
-- **Postman** o **Insomnia** (para probar la API)
-- **SQL Server Management Studio (SSMS)** (para gestionar la BD)
+- **Postman** or **Insomnia** (to test the API)
+- **SQL Server Management Studio (SSMS)** (to manage the database)
 
-## ⚙️ Configuración
+## Configuration
 
-### 1. Clonar el Repositorio
+### 1. Clone the Repository
 
 ```bash
-git clone <url-del-repositorio>
+git clone <repository-url>
 cd Redarbor
 ```
 
-### 2. Configurar Variables de Entorno
+### 2. Configure Environment Variables
 
-La aplicación utiliza exclusivamente variables de entorno para la configuración (regla 5 de Clean Code). Las siguientes variables son requeridas:
+The application uses exclusively environment variables for configuration (Clean Code rule 5). The following variables are required:
 
-#### Variables Requeridas
+#### Required Variables
 
-- `ConnectionStrings__DefaultConnection`: Cadena de conexión a SQL Server
-- `JWT__SECRET_KEY`: Clave secreta para firmar tokens JWT (mínimo 32 caracteres)
-- `JWT__ISSUER`: Emisor del token JWT
-- `JWT__AUDIENCE`: Audiencia del token JWT
-- `JWT__EXPIRATION_MINUTES`: Tiempo de expiración del token en minutos
+- `ConnectionStrings__DefaultConnection`: SQL Server connection string
+- `JWT__SECRET_KEY`: Secret key for signing JWT tokens (minimum 32 characters)
+- `JWT__ISSUER`: JWT token issuer
+- `JWT__AUDIENCE`: JWT token audience
+- `JWT__EXPIRATION_MINUTES`: Token expiration time in minutes
 
-#### Configuración para Docker (Recomendado)
+#### Configuration for Docker (Recommended)
 
-Las variables de entorno están configuradas en `docker-compose.yml`. Puedes modificarlas directamente en el archivo:
+Environment variables are configured in `docker-compose.yml`. You can modify them directly in the file:
 
 ```yaml
 environment:
-  - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=InventoryDB;User Id=sa;Password=TuPassword;TrustServerCertificate=True;MultipleActiveResultSets=true
-  - JWT__SECRET_KEY=TuClaveSecretaDeAlMenos32CaracteresParaJWT
+  - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=InventoryDB;User Id=sa;Password=YourPassword;TrustServerCertificate=True;MultipleActiveResultSets=true
+  - JWT__SECRET_KEY=YourSecretKeyOfAtLeast32CharactersForJWT
   - JWT__ISSUER=InventoryAPI
   - JWT__AUDIENCE=InventoryAPI
   - JWT__EXPIRATION_MINUTES=60
 ```
 
-#### Configuración para Ejecución Local
+#### Configuration for Local Execution
 
-En Windows (PowerShell):
+On Windows (PowerShell):
 ```powershell
-$env:ConnectionStrings__DefaultConnection="Server=localhost,1433;Database=InventoryDB;User Id=sa;Password=TuPassword;TrustServerCertificate=True;MultipleActiveResultSets=true"
-$env:JWT__SECRET_KEY="TuClaveSecretaDeAlMenos32CaracteresParaJWT"
+$env:ConnectionStrings__DefaultConnection="Server=localhost,1433;Database=InventoryDB;User Id=sa;Password=YourPassword;TrustServerCertificate=True;MultipleActiveResultSets=true"
+$env:JWT__SECRET_KEY="YourSecretKeyOfAtLeast32CharactersForJWT"
 $env:JWT__ISSUER="InventoryAPI"
 $env:JWT__AUDIENCE="InventoryAPI"
 $env:JWT__EXPIRATION_MINUTES="60"
 ```
 
-En Linux/Mac (Bash):
+On Linux/Mac (Bash):
 ```bash
-export ConnectionStrings__DefaultConnection="Server=localhost,1433;Database=InventoryDB;User Id=sa;Password=TuPassword;TrustServerCertificate=True;MultipleActiveResultSets=true"
-export JWT__SECRET_KEY="TuClaveSecretaDeAlMenos32CaracteresParaJWT"
+export ConnectionStrings__DefaultConnection="Server=localhost,1433;Database=InventoryDB;User Id=sa;Password=YourPassword;TrustServerCertificate=True;MultipleActiveResultSets=true"
+export JWT__SECRET_KEY="YourSecretKeyOfAtLeast32CharactersForJWT"
 export JWT__ISSUER="InventoryAPI"
 export JWT__AUDIENCE="InventoryAPI"
 export JWT__EXPIRATION_MINUTES="60"
 ```
 
-**Nota:** El archivo `appsettings.json` ya no se utiliza para configuración crítica. La aplicación lanzará una excepción si las variables de entorno requeridas no están definidas.
+**Note:** The `appsettings.json` file is no longer used for critical configuration. The application will throw an exception if required environment variables are not defined.
 
-## 🚀 Ejecución
+## Execution
 
-### Opción 1: Ejecución con Docker (Recomendado)
+### Option 1: Docker Execution (Recommended)
 
-Esta es la forma más sencilla de ejecutar la aplicación completa:
+This is the easiest way to run the complete application:
 
-#### Paso 1: Levantar los servicios
-
+#### Step 1: Start Services
+ 
 ```bash
 docker-compose up -d
 ```
 
-Este comando:
-- Descarga e inicia SQL Server en un contenedor
-- Construye e inicia la API en un contenedor
-- Aplica automáticamente las migraciones de base de datos
-- Configura la red entre contenedores
+This command:
+- Downloads and starts SQL Server in a container
+- Builds and starts the API in a container
+- Automatically applies database migrations
+- Configures the network between containers
 
-#### Paso 2: Verificar que los servicios estén corriendo
+#### Step 2: Verify Services are Running
 
 ```bash
 docker-compose ps
 ```
 
-Deberías ver ambos contenedores (`inventory-sqlserver` e `inventory-api`) en estado `Up`.
+You should see both containers (`inventory-sqlserver` and `inventory-api`) in `Up` state.
 
-#### Paso 3: Verificar logs (opcional)
+#### Step 3: Check Logs (Optional)
 
 ```bash
-# Logs de la API
+# API logs
 docker-compose logs -f api
 
-# Logs de SQL Server
+# SQL Server logs
 docker-compose logs -f sqlserver
 ```
 
-#### Paso 4: Acceder a la API
+#### Step 4: Access the API
 
 - **API Base URL**: `http://localhost:8080`
 - **Swagger UI**: `http://localhost:8080/swagger`
 - **Health Check**: `http://localhost:8080/health`
 
-#### Detener los servicios
+#### Stop Services
 
 ```bash
 docker-compose down
 ```
 
-Para eliminar también los volúmenes (incluyendo la base de datos):
+To also remove volumes (including the database):
 
 ```bash
 docker-compose down -v
 ```
 
-### Opción 2: Ejecución Local (Sin Docker)
+### Option 2: Local Execution (Without Docker)
 
-#### Paso 1: Configurar Base de Datos
+#### Step 1: Configure Database
 
-Asegúrate de tener SQL Server corriendo localmente o en un contenedor:
+Make sure SQL Server is running locally or in a container:
 
 ```bash
-# Si usas Docker solo para SQL Server
+# If using Docker only for SQL Server
 docker-compose up -d sqlserver
 ```
 
-#### Paso 2: Aplicar Migraciones
+#### Step 2: Apply Migrations
 
 ```bash
 cd Inventory.WebAPI
 dotnet ef database update --project ..\Inventory.Infrastructure --startup-project .
 ```
 
-#### Paso 3: Ejecutar la API
+#### Step 3: Run the API
 
 ```bash
 cd Inventory.WebAPI
 dotnet run
 ```
 
-La API estará disponible en:
+The API will be available at:
 - **HTTP**: `http://localhost:5000`
 - **HTTPS**: `https://localhost:5001`
 - **Swagger**: `https://localhost:5001/swagger`
 
-### Opción 3: Usar Script de Configuración (Windows PowerShell)
+### Option 3: Use Setup Script (Windows PowerShell)
 
-Ejecuta el script proporcionado:
+Run the provided script:
 
 ```powershell
 .\setup-database.ps1
 ```
 
-Este script:
-- Limpia contenedores anteriores
-- Levanta todos los servicios con Docker Compose
-- Espera a que la API esté lista
-- Muestra información de conexión
+This script:
+- Cleans previous containers
+- Starts all services with Docker Compose
+- Waits for the API to be ready
+- Shows connection information
 
-## 📚 Documentación de la API
+## API Documentation
 
 ### Swagger UI
 
-Una vez que la API esté corriendo, accede a la documentación interactiva:
+Once the API is running, access the interactive documentation:
 
-**Con Docker:**
+**With Docker:**
 ```
 http://localhost:8080/swagger
 ```
 
-**Ejecución local:**
+**Local execution:**
 ```
 https://localhost:5001/swagger
 ```
 
-Swagger proporciona:
-- Documentación completa de todos los endpoints
-- Esquemas de request/response
-- Capacidad de probar endpoints directamente desde el navegador
-- Configuración de autenticación JWT
+Swagger provides:
+- Complete documentation of all endpoints
+- Request/response schemas
+- Ability to test endpoints directly from the browser
+- JWT authentication configuration
 
-## 🔌 Endpoints
+## Endpoints
 
-### Autenticación
+### Authentication
 
 #### `POST /api/auth/login`
-Obtiene un token JWT para autenticación.
+Obtains a JWT token for authentication.
 
 **Request:**
 ```json
 {
-  "username": "usuario",
-  "password": "contraseña"
+  "username": "user",
+  "password": "password"
 }
 ```
 
@@ -317,253 +323,253 @@ Obtiene un token JWT para autenticación.
 }
 ```
 
-### Categorías
+### Categories
 
-Todos los endpoints de categorías requieren autenticación JWT.
+All category endpoints require JWT authentication.
 
-- `GET /api/categories` - Obtener todas las categorías
-- `GET /api/categories/{id}` - Obtener categoría por ID
-- `POST /api/categories` - Crear nueva categoría
-- `PUT /api/categories/{id}` - Actualizar categoría
-- `DELETE /api/categories/{id}` - Eliminar categoría
+- `GET /api/categories` - Get all categories
+- `GET /api/categories/{id}` - Get category by ID
+- `POST /api/categories` - Create new category
+- `PUT /api/categories/{id}` - Update category
+- `DELETE /api/categories/{id}` - Delete category
 
-### Productos
+### Products
 
-Todos los endpoints de productos requieren autenticación JWT.
+All product endpoints require JWT authentication.
 
-- `GET /api/products` - Obtener todos los productos
-- `GET /api/products/{id}` - Obtener producto por ID
-- `POST /api/products` - Crear nuevo producto
-- `PUT /api/products/{id}` - Actualizar producto
-- `DELETE /api/products/{id}` - Eliminar producto
+- `GET /api/products` - Get all products
+- `GET /api/products/{id}` - Get product by ID
+- `POST /api/products` - Create new product
+- `PUT /api/products/{id}` - Update product
+- `DELETE /api/products/{id}` - Delete product
 
-### Movimientos de Inventario
+### Inventory Movements
 
-Todos los endpoints de movimientos requieren autenticación JWT.
+All movement endpoints require JWT authentication.
 
-- `POST /api/inventorymovements` - Registrar movimiento de inventario
-- `GET /api/inventorymovements/product/{productId}` - Obtener movimientos por producto
+- `POST /api/inventorymovements` - Register inventory movement
+- `GET /api/inventorymovements/product/{productId}` - Get movements by product
 
 ### Health Check
 
-- `GET /health` - Verificar estado de la API
+- `GET /health` - Verify API status
 
-## 🔐 Autenticación
+## Authentication
 
-La API utiliza **JWT (JSON Web Tokens)** para autenticación oAuth2.
+The API uses **JWT (JSON Web Tokens)** for OAuth2 authentication.
 
-### Cómo Autenticarse
+### How to Authenticate
 
-1. **Obtener Token:**
+1. **Get Token:**
    ```bash
    POST /api/auth/login
    Content-Type: application/json
    
    {
-     "username": "usuario",
-     "password": "contraseña"
+     "username": "user",
+     "password": "password"
    }
    ```
 
-2. **Usar el Token:**
-   Incluye el token en el header `Authorization` de todas las peticiones:
+2. **Use the Token:**
+   Include the token in the `Authorization` header of all requests:
    ```
-   Authorization: Bearer <tu-token-jwt>
+   Authorization: Bearer <your-jwt-token>
    ```
 
-### En Swagger
+### In Swagger
 
-1. Ejecuta el endpoint `/api/auth/login` desde Swagger
-2. Copia el `token` de la respuesta
-3. Haz clic en el botón **"Authorize"** (🔒) en la parte superior de Swagger
-4. Ingresa: `Bearer <tu-token>`
-5. Haz clic en **"Authorize"** y luego **"Close"**
-6. Ahora todos los endpoints protegidos estarán disponibles
+1. Execute the `/api/auth/login` endpoint from Swagger
+2. Copy the `token` from the response
+3. Click the **"Authorize"** button at the top of Swagger
+4. Enter: `Bearer <your-token>`
+5. Click **"Authorize"** and then **"Close"**
+6. Now all protected endpoints will be available
 
-## 🧪 Pruebas Unitarias
+## Unit Testing
 
-### Ejecutar Pruebas
+### Run Tests
 
 ```bash
-# Desde la raíz del proyecto
+# From project root
 dotnet test
 
-# Ejecutar pruebas de un proyecto específico
+# Run tests for a specific project
 dotnet test Inventory.UnitTesting/Inventory.UnitTesting.csproj
 
-# Con cobertura de código
+# With code coverage
 dotnet test /p:CollectCoverage=true /p:CoverletOutputFormat=opencover
 ```
 
-### Estructura de Pruebas
+### Test Structure
 
-Las pruebas unitarias están organizadas en:
+Unit tests are organized in:
 
-- **Handlers/**: Pruebas de command/query handlers
-- **Repositories/**: Pruebas de repositorios
+- **Handlers/**: Command/query handler tests
+- **Repositories/**: Repository tests
 
-### Tecnologías de Pruebas
+### Testing Technologies
 
-- **xUnit**: Framework de pruebas
-- **Moq**: Framework de mocking
-- **Coverlet**: Análisis de cobertura de código
+- **xUnit**: Testing framework
+- **Moq**: Mocking framework
+- **Coverlet**: Code coverage analysis
 
-## 🐳 Docker
+## Docker
 
-### Estructura de Contenedores
+### Container Structure
 
-El `docker-compose.yml` define dos servicios:
+The `docker-compose.yml` defines two services:
 
-1. **sqlserver**: Contenedor de SQL Server 2022
-   - Puerto: `1433`
-   - Usuario: `sa`
-   - Password: Configurado en `docker-compose.yml`
+1. **sqlserver**: SQL Server 2022 container
+   - Port: `1433`
+   - User: `sa`
+   - Password: Configured in `docker-compose.yml`
 
-2. **api**: Contenedor de la API .NET
-   - Puerto HTTP: `8080`
-   - Puerto HTTPS: `8081`
+2. **api**: .NET API container
+   - HTTP Port: `8080`
+   - HTTPS Port: `8081`
 
-### Comandos Docker Útiles
+### Useful Docker Commands
 
 ```bash
-# Ver logs en tiempo real
+# View logs in real time
 docker-compose logs -f api
 
-# Reiniciar un servicio específico
+# Restart a specific service
 docker-compose restart api
 
-# Reconstruir la imagen de la API
+# Rebuild the API image
 docker-compose build api
 
-# Ver estado de los contenedores
+# View container status
 docker-compose ps
 
-# Ejecutar comandos dentro del contenedor
+# Execute commands inside the container
 docker exec -it inventory-api bash
 ```
 
-### Volúmenes
+### Volumes
 
-- `sqlserver_data`: Persiste los datos de SQL Server
-- Archivos de configuración montados como volúmenes de solo lectura
+- `sqlserver_data`: Persists SQL Server data
+- Configuration files mounted as read-only volumes
 
-## 📊 Base de Datos
+## Database
 
-### Esquema de Base de Datos
+### Database Schema
 
-La base de datos `InventoryDB` contiene las siguientes tablas:
+The `InventoryDB` database contains the following tables:
 
-- **Categories**: Categorías de productos
-- **Products**: Productos del inventario
-- **InventoryMovements**: Movimientos de entrada/salida
-- **ProductStocks**: Stock actual por producto (read model)
+- **Categories**: Product categories
+- **Products**: Inventory products
+- **InventoryMovements**: Entry/exit movements
+- **ProductStocks**: Current stock per product (read model)
 
-### Migraciones
+### Migrations
 
-Las migraciones de Entity Framework Core se aplican automáticamente al iniciar la API.
+Entity Framework Core migrations are automatically applied when the API starts.
 
-Para crear una nueva migración manualmente:
+To create a new migration manually:
 
 ```bash
 cd Inventory.WebAPI
-dotnet ef migrations add NombreMigracion --project ..\Inventory.Infrastructure --startup-project .
+dotnet ef migrations add MigrationName --project ..\Inventory.Infrastructure --startup-project .
 ```
 
-Para aplicar migraciones manualmente:
+To apply migrations manually:
 
 ```bash
 cd Inventory.WebAPI
 dotnet ef database update --project ..\Inventory.Infrastructure --startup-project .
 ```
 
-## 🔍 Depuración
+## Debugging
 
-### Depurar en Visual Studio
+### Debug in Visual Studio
 
-1. Abre la solución `Inventory.sln`
-2. Establece `Inventory.WebAPI` como proyecto de inicio
-3. Asegúrate de que SQL Server esté corriendo (local o Docker)
-4. Presiona `F5` para iniciar con depuración
+1. Open the `Inventory.sln` solution
+2. Set `Inventory.WebAPI` as the startup project
+3. Make sure SQL Server is running (local or Docker)
+4. Press `F5` to start debugging
 
-### Depurar con Docker
+### Debug with Docker
 
-1. Ejecuta `docker-compose up -d sqlserver` para tener solo la BD
-2. Configura la cadena de conexión en `appsettings.json` para apuntar a `localhost,1433`
-3. Ejecuta la API localmente desde Visual Studio
-4. Los breakpoints funcionarán normalmente
+1. Run `docker-compose up -d sqlserver` to have only the database
+2. Configure the connection string in `appsettings.json` to point to `localhost,1433`
+3. Run the API locally from Visual Studio
+4. Breakpoints will work normally
 
-## 📝 Notas Importantes
+## Important Notes
 
-### Separación de Lectura/Escritura
+### Read/Write Separation
 
-- **Entity Framework Core**: Se usa exclusivamente para operaciones de **lectura**
-- **Dapper**: Se usa exclusivamente para operaciones de **escritura**
+- **Entity Framework Core**: Used exclusively for **read** operations
+- **Dapper**: Used exclusively for **write** operations
 
-Esta separación permite optimizar el rendimiento según el tipo de operación.
+This separation allows optimizing performance based on the type of operation.
 
-### Sin Foreign Keys Físicas
+### No Physical Foreign Keys
 
-Como se especifica en los requisitos, las relaciones entre tablas son **lógicas** (no hay FOREIGN KEY constraints físicas en la base de datos). Las validaciones de integridad se realizan a nivel de aplicación.
+As specified in the requirements, relationships between tables are **logical** (there are no physical FOREIGN KEY constraints in the database). Integrity validations are performed at the application level.
 
 ### Clean Code
 
-El código sigue las 8 reglas de Clean Code:
-- Código 100% en inglés
-- Sin espacios en blanco innecesarios
-- Métodos autodescriptivos
-- Funciones con única responsabilidad
-- Variables de configuración desde variables de entorno (implementado)
-- Un archivo por clase
-- Sin código comentado
-- Pasar objetos como parámetros
+The code follows the 8 Clean Code rules:
+- 100% English code
+- No unnecessary blank lines
+- Self-descriptive methods
+- Functions with single responsibility
+- Configuration variables from environment variables (implemented)
+- One class per file
+- No commented code
+- Pass objects as parameters
 
-## 🐛 Solución de Problemas
+## Troubleshooting
 
-### Error: No se puede conectar a SQL Server
+### Error: Cannot connect to SQL Server
 
-1. Verifica que el contenedor de SQL Server esté corriendo:
+1. Verify that the SQL Server container is running:
    ```bash
    docker ps | grep sqlserver
    ```
 
-2. Verifica la variable de entorno `ConnectionStrings__DefaultConnection`:
+2. Verify the `ConnectionStrings__DefaultConnection` environment variable:
    ```bash
-   # En Docker
+   # In Docker
    docker-compose config | grep ConnectionStrings
    
-   # Localmente
+   # Locally
    echo $ConnectionStrings__DefaultConnection
    ```
 
-3. Verifica los logs de SQL Server:
+3. Check SQL Server logs:
    ```bash
    docker-compose logs sqlserver
    ```
 
-### Error: Las migraciones no se aplican
+### Error: Migrations are not applied
 
-1. Verifica que la base de datos `InventoryDB` exista
-2. Verifica los permisos del usuario `sa`
-3. Revisa los logs de la API para ver errores específicos
+1. Verify that the `InventoryDB` database exists
+2. Verify the `sa` user permissions
+3. Check the API logs for specific errors
 
-### Error: Puerto ya en uso
+### Error: Port already in use
 
-Si los puertos 8080, 8081 o 1433 están ocupados:
+If ports 8080, 8081 or 1433 are occupied:
 
-1. Modifica los puertos en `docker-compose.yml`
-2. O detén el servicio que está usando el puerto
+1. Modify the ports in `docker-compose.yml`
+2. Or stop the service using the port
 
-## 📞 Soporte
+## Support
 
-Para problemas o preguntas sobre el proyecto, consulta:
-- La documentación de Swagger en `/swagger`
-- Los logs de la aplicación
-- El código fuente y comentarios
+For problems or questions about the project, consult:
+- Swagger documentation at `/swagger`
+- Application logs
+- Source code and comments
 
-## 📄 Licencia
+## License
 
-Este proyecto fue desarrollado como prueba técnica.
+This project was developed as a technical test.
 
 ---
 
-**Desarrollado con ❤️ siguiendo principios SOLID y Clean Code**
+**Developed following SOLID principles and Clean Code**
