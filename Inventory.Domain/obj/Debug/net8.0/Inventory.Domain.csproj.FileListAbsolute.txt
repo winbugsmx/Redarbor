@@ -1,0 +1,13 @@
+I:\Examenes\Redarbor\Inventory.Domain\bin\Debug\net8.0\Inventory.Domain.deps.json
+I:\Examenes\Redarbor\Inventory.Domain\bin\Debug\net8.0\Inventory.Domain.runtimeconfig.json
+I:\Examenes\Redarbor\Inventory.Domain\bin\Debug\net8.0\Inventory.Domain.dll
+I:\Examenes\Redarbor\Inventory.Domain\bin\Debug\net8.0\Inventory.Domain.pdb
+I:\Examenes\Redarbor\Inventory.Domain\obj\Debug\net8.0\Inventory.Domain.GeneratedMSBuildEditorConfig.editorconfig
+I:\Examenes\Redarbor\Inventory.Domain\obj\Debug\net8.0\Inventory.Domain.AssemblyInfoInputs.cache
+I:\Examenes\Redarbor\Inventory.Domain\obj\Debug\net8.0\Inventory.Domain.AssemblyInfo.cs
+I:\Examenes\Redarbor\Inventory.Domain\obj\Debug\net8.0\Inventory.Domain.csproj.CoreCompileInputs.cache
+I:\Examenes\Redarbor\Inventory.Domain\obj\Debug\net8.0\Inventory.Domain.dll
+I:\Examenes\Redarbor\Inventory.Domain\obj\Debug\net8.0\refint\Inventory.Domain.dll
+I:\Examenes\Redarbor\Inventory.Domain\obj\Debug\net8.0\Inventory.Domain.pdb
+I:\Examenes\Redarbor\Inventory.Domain\obj\Debug\net8.0\Inventory.Domain.genruntimeconfig.cache
+I:\Examenes\Redarbor\Inventory.Domain\obj\Debug\net8.0\ref\Inventory.Domain.dll

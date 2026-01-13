@@ -1,0 +1,15 @@
+I:\Examenes\Redarbor\Inventory.Application\bin\Debug\net8.0\Inventory.Application.deps.json
+I:\Examenes\Redarbor\Inventory.Application\bin\Debug\net8.0\Inventory.Application.dll
+I:\Examenes\Redarbor\Inventory.Application\bin\Debug\net8.0\Inventory.Application.pdb
+I:\Examenes\Redarbor\Inventory.Application\bin\Debug\net8.0\Inventory.Domain.dll
+I:\Examenes\Redarbor\Inventory.Application\bin\Debug\net8.0\Inventory.Domain.pdb
+I:\Examenes\Redarbor\Inventory.Application\obj\Debug\net8.0\Inventory.Application.csproj.AssemblyReference.cache
+I:\Examenes\Redarbor\Inventory.Application\obj\Debug\net8.0\Inventory.Application.GeneratedMSBuildEditorConfig.editorconfig
+I:\Examenes\Redarbor\Inventory.Application\obj\Debug\net8.0\Inventory.Application.AssemblyInfoInputs.cache
+I:\Examenes\Redarbor\Inventory.Application\obj\Debug\net8.0\Inventory.Application.AssemblyInfo.cs
+I:\Examenes\Redarbor\Inventory.Application\obj\Debug\net8.0\Inventory.Application.csproj.CoreCompileInputs.cache
+I:\Examenes\Redarbor\Inventory.Application\obj\Debug\net8.0\Inventor.1DAC6D85.Up2Date
+I:\Examenes\Redarbor\Inventory.Application\obj\Debug\net8.0\Inventory.Application.dll
+I:\Examenes\Redarbor\Inventory.Application\obj\Debug\net8.0\refint\Inventory.Application.dll
+I:\Examenes\Redarbor\Inventory.Application\obj\Debug\net8.0\Inventory.Application.pdb
+I:\Examenes\Redarbor\Inventory.Application\obj\Debug\net8.0\ref\Inventory.Application.dll
